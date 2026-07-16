@@ -23,5 +23,5 @@ Target: Widescreen 16:9 layout.
 
 ## Project Content Preparation
 
-- [ ] Define exact 2-3 project case studies (fill `[ISI DI SINI]` section in PRD).
-- [ ] Formulate core problem statements & metrics/results for each case study.
+- [x] Define exact 2-3 project case studies (fill `[ISI DI SINI]` section in PRD).
+- [x] Formulate core problem statements & metrics/results for each case study.

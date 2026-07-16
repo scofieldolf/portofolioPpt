@@ -50,7 +50,17 @@ Total target: **10–12 slide**, rasio **16:9**.
 | 9 | (Opsional) Achievement/Testimoni | Sertifikat, lomba, feedback klien | Skip kalau belum ada, jangan dipaksakan |
 | 10 | Contact / CTA | Email, LinkedIn, GitHub, portfolio link | Satu CTA jelas, jangan terlalu ramai |
 
-**[ISI DI SINI]** — daftar 2-3 project yang mau dijadikan case study, plus 1 kalimat problem yang diselesaikan tiap project.
+### Proyek Case Study yang Dipilih:
+
+1. **GeoWatch Indonesia (Interactive Volcano & Geothermal Dashboard)**
+   - **Problem**: Portal resmi data kebencanaan MAGMA Indonesia (PVMBG ESDM) hanya menyediakan informasi aktivitas gunung api berupa tabel teks statis tanpa visualisasi spasial interaktif. Terdapat juga tantangan pembatasan akses scraper (*Cloudflare/Gateway block*).
+   - **Process**: Membangun backend scraper tangguh menggunakan `Axios` dan `Cheerio` dengan *browser-like user agents* serta fungsi normalisasi teks berbasis Regex. Peta visual dibangun dengan `React-Leaflet` dan state manager `Zustand` & `SWR`.
+   - **Solution & Result**: Platform monitoring visual dengan *Marker Map* dinamis berdasarkan status aktivitas (Awas, Siaga, Waspada, Normal). Menyediakan *Graceful Fallback* otomatis ke database statis jika portal eksternal ESDM mengalami *downtime*.
+
+2. **Permata Valas Utama (FinTech Company Profile & Live Exchange Rates)**
+   - **Problem**: Kebutuhan menghadirkan tabel dan chart tren kurs valuta asing secara interaktif sembari memfasilitasi tim non-teknis memperbarui konten promosi secara dinamis di bawah kepatuhan izin Bank Indonesia.
+   - **Process**: Mengintegrasikan Headless CMS `Sanity.io` untuk dynamic content management. Mengembangkan diagram tren kurs interaktif dengan `Recharts`, kalkulator simulasi instan, pengiriman notifikasi via `Resend` API, serta pengujian ketat menggunakan `Jest` dan `Playwright`.
+   - **Solution & Result**: Website FinTech yang aman, dinamis, dan teruji yang mematuhi standar legal KUPU Bank Indonesia. Tim marketing dapat mengubah konten secara mandiri tanpa menyentuh source code utama.
 
 ---
 
