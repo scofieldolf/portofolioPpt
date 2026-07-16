@@ -17,6 +17,7 @@ const TOKENS = {
 interface PptxGenJSInstance extends pptxgen {
   shapes: {
     RECTANGLE: "rect";
+    ROUNDED_RECTANGLE: "roundRect";
   };
 }
 
@@ -27,10 +28,11 @@ function generatePortfolio(): void {
   pptx.author = "I Made Ananda Ryan Viryavan";
   pptx.title = "Portfolio Deck";
 
-  const slide = pptx.addSlide();
+  // ================= SLIDE 1: COVER =================
+  const slide1 = pptx.addSlide();
 
-  // Background
-  slide.addShape(pptx.shapes.RECTANGLE, {
+  // Background Slide 1
+  slide1.addShape(pptx.shapes.RECTANGLE, {
     x: 0,
     y: 0,
     w: 13.33,
@@ -40,8 +42,7 @@ function generatePortfolio(): void {
   });
 
   // 1. Nama Utama (Center-Aligned)
-  // W: 10 inches, X: (13.33 - 10)/2 = 1.66 inches
-  slide.addText("I MADE ANANDA RYAN VIRYAVAN", {
+  slide1.addText("I MADE ANANDA RYAN VIRYAVAN", {
     x: 1.66,
     y: 2.2,
     w: 10.0,
@@ -55,8 +56,7 @@ function generatePortfolio(): void {
   });
 
   // 2. Garis Aksen Pembatas (Divider)
-  // W: 1.25 inches (120px), H: 0.03 inches (~3px), X: (13.33 - 1.25)/2 = 6.04 inches
-  slide.addShape(pptx.shapes.RECTANGLE, {
+  slide1.addShape(pptx.shapes.RECTANGLE, {
     x: 6.04,
     y: 3.1,
     w: 1.25,
@@ -66,8 +66,7 @@ function generatePortfolio(): void {
   });
 
   // 3. Tagline & Pendidikan
-  // W: 11 inches, X: (13.33 - 11)/2 = 1.16 inches
-  slide.addText("Computer Science Student @ BINUS University • Building & Designing Digital Products", {
+  slide1.addText("Computer Science Student @ BINUS University • Building & Designing Digital Products", {
     x: 1.16,
     y: 3.4,
     w: 11.0,
@@ -80,8 +79,7 @@ function generatePortfolio(): void {
   });
 
   // 4. Kontak Footer
-  // W: 12 inches, X: (13.33 - 12)/2 = 0.66 inches
-  slide.addText("nayr040404@gmail.com   •   linkedin.com/in/imadeanandaryan   •   github.com/scofieldolf   •   web-porto-ryan.vercel.app", {
+  slide1.addText("nayr040404@gmail.com   •   linkedin.com/in/imadeanandaryan   •   github.com/scofieldolf   •   web-porto-ryan.vercel.app", {
     x: 0.66,
     y: 6.2,
     w: 12.0,
@@ -93,6 +91,89 @@ function generatePortfolio(): void {
     color: TOKENS.COLORS.SECONDARY
   });
 
+  // ================= SLIDE 2: ABOUT ME =================
+  const slide2 = pptx.addSlide();
+
+  // Background Slide 2
+  slide2.addShape(pptx.shapes.RECTANGLE, {
+    x: 0,
+    y: 0,
+    w: 13.33,
+    h: 7.5,
+    fill: { color: TOKENS.COLORS.BG },
+    line: { color: TOKENS.COLORS.BG }
+  });
+
+  // A. Judul Kategori (Top-Left)
+  slide2.addText("ABOUT ME", {
+    x: 0.8,
+    y: 0.8,
+    w: 4.0,
+    h: 0.5,
+    fontFace: TOKENS.FONTS.HEADING,
+    fontSize: 24,
+    color: TOKENS.COLORS.ACCENT,
+    bold: true
+  });
+
+  // B. Kolom Kiri: Paragraf Deskripsi (Lebar 60% = 7.2)
+  slide2.addText(
+    "Saya adalah mahasiswa Ilmu Komputer di Universitas Bina Nusantara yang berfokus pada pengembangan aplikasi web interaktif berbasis data spasial. Melalui proyek pemetaan real-time seperti waspadaGempa dan GeoWatch Indonesia, saya menggabungkan logika backend dengan integrasi API kebencanaan (BMKG, USGS, PVMBG) untuk menyajikan visualisasi data yang responsif, informatif, dan mudah diakses.",
+    {
+      x: 0.8,
+      y: 1.8,
+      w: 7.2,
+      h: 3.2,
+      align: "left",
+      valign: "top",
+      fontFace: TOKENS.FONTS.BODY,
+      fontSize: 16,
+      color: TOKENS.COLORS.PRIMARY,
+      lineSpacing: 22
+    }
+  );
+
+  // C. Kolom Kiri: Sub-Info Pendidikan & Lokasi
+  slide2.addText(
+    "Bina Nusantara University  •  Bachelor of Science in Computer Science (2023 - 2027)\nTangerang, Banten, Indonesia",
+    {
+      x: 0.8,
+      y: 5.2,
+      w: 7.2,
+      h: 0.8,
+      align: "left",
+      valign: "top",
+      fontFace: TOKENS.FONTS.BODY,
+      fontSize: 12,
+      color: TOKENS.COLORS.SECONDARY
+    }
+  );
+
+  // D. Kolom Kanan: Bingkai Foto Profil (Placeholder)
+  // Bingkai Rounded Rectangle (x: 8.8, y: 1.8, w: 3.8, h: 4.5)
+  slide2.addShape(pptx.shapes.ROUNDED_RECTANGLE, {
+    x: 8.8,
+    y: 1.8,
+    w: 3.8,
+    h: 4.5,
+    fill: { color: "111827" },
+    line: { color: TOKENS.COLORS.ACCENT, width: 2 }
+  });
+
+  // Label Teks di Tengah Bingkai
+  slide2.addText("[ Foto Profil / Profile Photo ]", {
+    x: 8.8,
+    y: 1.8,
+    w: 3.8,
+    h: 4.5,
+    align: "center",
+    valign: "middle",
+    fontFace: TOKENS.FONTS.BODY,
+    fontSize: 12,
+    color: TOKENS.COLORS.SECONDARY
+  });
+
+  // Save presentation
   pptx.writeFile({ fileName: "output/portfolio.pptx" })
     .catch((err: unknown) => {
       throw new Error(err instanceof Error ? err.message : "Error writing file");
