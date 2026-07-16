@@ -30,3 +30,9 @@
   - Raw images are placed in `assets/`.
   - PowerPoint compilation goes into `output/portfolio.pptx`.
 - **Rationale**: Ensures the repository remains organized and build outputs are easily cleanable.
+
+### 5. Slide 3: 2x2 Grid Layout for Skills & Tools
+- **Status**: Decided
+- **Context**: Task 1 Brief.
+- **Decision**: Render Skills & Tools using a 2x2 grid layout consisting of 4 distinct rounded rectangle cards with a dark slate background, border, and custom vertical text spacing.
+- **Rationale**: Grouping skills into 4 logical blocks (Development, AI/Data Science, Cloud/DevOps, Design/Productivity) improves readability and makes efficient use of the 16:9 widescreen layout.

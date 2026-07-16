@@ -173,6 +173,128 @@ function generatePortfolio(): void {
     color: TOKENS.COLORS.SECONDARY
   });
 
+  // ================= SLIDE 3: SKILLS & TOOLS =================
+  const slide3 = pptx.addSlide();
+
+  // Background Slide 3
+  slide3.addShape(pptx.shapes.RECTANGLE, {
+    x: 0,
+    y: 0,
+    w: 13.33,
+    h: 7.5,
+    fill: { color: TOKENS.COLORS.BG },
+    line: { color: TOKENS.COLORS.BG }
+  });
+
+  // Judul Slide
+  slide3.addText("SKILLS & TOOLS", {
+    x: 0.8,
+    y: 0.8,
+    w: 5.0,
+    h: 0.5,
+    fontFace: TOKENS.FONTS.HEADING,
+    fontSize: 24,
+    color: TOKENS.COLORS.ACCENT,
+    bold: true
+  });
+
+  // Data 4 Kartu Grid 2x2
+  const cards = [
+    {
+      x: 0.8,
+      y: 1.8,
+      w: 5.66,
+      h: 2.25,
+      title: "DEVELOPMENT & APIS",
+      lines: [
+        { label: "Languages: ", val: "TypeScript, JavaScript, Python, Java, C++, SQL, Bash" },
+        { label: "Backend: ", val: "FastAPI, Spring Boot, Node.js, REST APIs" },
+        { label: "Testing: ", val: "JUnit, Cypress" }
+      ]
+    },
+    {
+      x: 6.86,
+      y: 1.8,
+      w: 5.66,
+      h: 2.25,
+      title: "AI/RAG & DATA SCIENCE",
+      lines: [
+        { label: "Core AI/RAG: ", val: "LangChain, OpenAI APIs, ChromaDB, Vector Embeddings" },
+        { label: "Data: ", val: "Pandas, NumPy, Data Analysis" },
+        { label: "Evaluation: ", val: "RAGAS Evaluation Framework" }
+      ]
+    },
+    {
+      x: 0.8,
+      y: 4.45,
+      w: 5.66,
+      h: 2.25,
+      title: "CLOUD, DEVOPS & INFRASTRUCTURE",
+      lines: [
+        { label: "Containers: ", val: "AWS, Docker, Kubernetes, Helm" },
+        { label: "GitOps/CI-CD: ", val: "ArgoCD, GitHub Actions, Jenkins, Terraform" },
+        { label: "Monitoring: ", val: "Datadog, OPA/Rego, Linux, Git, Microservices" }
+      ]
+    },
+    {
+      x: 6.86,
+      y: 4.45,
+      w: 5.66,
+      h: 2.25,
+      title: "DESIGN & PRODUCTIVITY TOOLS",
+      lines: [
+        { label: "UI/UX Design: ", val: "Figma, Design Systems, Responsive Web Layouts" },
+        { label: "Creative: ", val: "Adobe Premiere Pro, Adobe Photoshop, Adobe Illustrator" },
+        { label: "Process: ", val: "Agile, Scrum, Version Control" }
+      ]
+    }
+  ];
+
+  // Render 4 Kartu secara terstruktur
+  cards.forEach((card) => {
+    // 1. Gambar latar belakang kartu rounded rectangle
+    slide3.addShape(pptx.shapes.ROUNDED_RECTANGLE, {
+      x: card.x,
+      y: card.y,
+      w: card.w,
+      h: card.h,
+      fill: { color: "111827" },
+      line: { color: "1F2937", width: 1 }
+    });
+
+    // 2. Render Judul Kartu (di atas)
+    slide3.addText(card.title, {
+      x: card.x + 0.3,
+      y: card.y + 0.15,
+      w: card.w - 0.6,
+      h: 0.3,
+      fontFace: TOKENS.FONTS.HEADING,
+      fontSize: 13,
+      color: TOKENS.COLORS.ACCENT,
+      bold: true
+    });
+
+    // 3. Render Baris-Baris Skill secara berurutan di dalam kartu
+    const formattedTextObjects = card.lines.map((line, idx) => {
+      return [
+        { text: line.label, options: { bold: true, color: TOKENS.COLORS.PRIMARY } },
+        { text: line.val + (idx < card.lines.length - 1 ? "\n" : ""), options: { color: TOKENS.COLORS.SECONDARY } }
+      ];
+    }).flat();
+
+    slide3.addText(formattedTextObjects, {
+      x: card.x + 0.3,
+      y: card.y + 0.55,
+      w: card.w - 0.6,
+      h: card.h - 0.7,
+      align: "left",
+      valign: "top",
+      fontFace: TOKENS.FONTS.BODY,
+      fontSize: 10.5,
+      lineSpacing: 16
+    });
+  });
+
   // Save presentation
   pptx.writeFile({ fileName: "output/portfolio.pptx" })
     .catch((err: unknown) => {

@@ -6,7 +6,7 @@ Target: Widescreen 16:9 layout.
 
 - [ ] **Slide 1: Cover** — Nama, role/tagline, kontak ringkas.
 - [ ] **Slide 2: About Me** — Deskripsi singkat (2-3 kalimat) & foto/ilustrasi.
-- [ ] **Slide 3: Skills & Tools** — Column-based (Technical vs Design tools).
+- [x] **Slide 3: Skills & Tools** — Column-based (Technical vs Design tools).
 - [ ] **Slide 4: Project Overview** — Grid 3-4 project index.
 - [ ] **Slide 5: Case Study 1** — Problem → Process → Solution → Result.
 - [ ] **Slide 6: Case Study 2** — Problem → Process → Solution → Result.
