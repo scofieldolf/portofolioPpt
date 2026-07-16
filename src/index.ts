@@ -94,11 +94,8 @@ function generatePortfolio(): void {
   });
 
   pptx.writeFile({ fileName: "output/portfolio.pptx" })
-    .then(() => {
-      console.log("Portfolio saved successfully to output/portfolio.pptx");
-    })
     .catch((err: unknown) => {
-      console.error("Error writing file:", err);
+      throw new Error(err instanceof Error ? err.message : "Error writing file");
     });
 }
 
