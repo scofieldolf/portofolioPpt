@@ -15,8 +15,7 @@ const TOKENS = {
 };
 
 function generatePortfolio(): void {
-  const PptxGen = ((pptxgen as any).default || pptxgen) as typeof pptxgen.default;
-  const pptx = new PptxGen();
+  const pptx = new pptxgen();
   pptx.layout = "LAYOUT_WIDE"; // 16:9 widescreen
 
   // Set meta properties
@@ -27,7 +26,7 @@ function generatePortfolio(): void {
   const slide = pptx.addSlide();
 
   // Apply Background Color (using a full-slide rectangle shape)
-  slide.addShape((pptx as any).shapes.RECTANGLE, {
+  slide.addShape("rect", {
     x: 0,
     y: 0,
     w: 13.33,
@@ -38,11 +37,8 @@ function generatePortfolio(): void {
 
   // Save presentation
   pptx.writeFile({ fileName: "output/portfolio.pptx" })
-    .then(() => {
-      console.log("Portfolio saved successfully to output/portfolio.pptx");
-    })
     .catch((err: unknown) => {
-      console.error("Error writing file:", err);
+      throw new Error(`Error writing file: ${err instanceof Error ? err.message : String(err)}`);
     });
 }
 
