@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-ppt-generator",
+  "version": "1.0.0",
+  "description": "Portfolio slide deck generator from HTML/CSS to PPTX",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "lint": "eslint src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "portfolio",
+    "pptx",
+    "generator",
+    "typescript"
+  ],
+  "author": "I Made Ananda Ryan v <I.VIRYAVAN@BINUS.AC.ID>",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "typescript": "^5.4.5",
+    "tsx": "^4.7.2",
+    "eslint": "^8.57.0"
+  }
+}
