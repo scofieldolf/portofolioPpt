@@ -36,3 +36,39 @@
 - **Context**: Task 1 Brief.
 - **Decision**: Render Skills & Tools using a 2x2 grid layout consisting of 4 distinct rounded rectangle cards with a dark slate background, border, and custom vertical text spacing.
 - **Rationale**: Grouping skills into 4 logical blocks (Development, AI/Data Science, Cloud/DevOps, Design/Productivity) improves readability and makes efficient use of the 16:9 widescreen layout.
+
+### 6. Slide 4: 3-Column Layout for Projects Overview
+- **Status**: Decided
+- **Context**: Slide 4 requirement.
+- **Decision**: Show three projects (GeoWatch Indonesia, Permata Valas Utama, waspadaGempa) in a 3-column layout, with top-aligned screenshot placeholders and descriptive blocks.
+- **Rationale**: 3-column layout provides a clean layout that showcases key details and allows viewers to easily scan the projects within the 16:9 widescreen format.
+
+### 7. Slide 5: Split Layout for Case Study 1 (GeoWatch Indonesia)
+- **Status**: Decided
+- **Context**: Slide 5 requirement.
+- **Decision**: Showcase GeoWatch Indonesia using a "Visual Left, Text Right" split layout where the left column displays a 4.8 x 4.9 inch screenshot or placeholder, and the right column stacks Problem, Process, and Solution & Result.
+- **Rationale**: This division separates visual proof from technical explanations, allowing stakeholders to quickly connect the UI with the engineering decisions.
+
+### 8. Slide 6: Split Layout for Case Study 2 (Permata Valas Utama)
+- **Status**: Decided
+- **Context**: Slide 6 requirement.
+- **Decision**: Showcase Permata Valas Utama using a "Visual Left, Text Right" split layout where the left column displays a 4.8 x 4.9 inch screenshot or placeholder, and the right column stacks Problem, Process, and Solution & Result.
+- **Rationale**: Maintaining the same split layout as Slide 5 ensures visual symmetry and standardizes how case studies are consumed throughout the presentation.
+
+### 9. Slide 7: Split Layout for Case Study 3 (waspadaGempa)
+- **Status**: Decided
+- **Context**: Slide 7 requirement.
+- **Decision**: Showcase waspadaGempa using a "Visual Left, Text Right" split layout where the left column displays a 4.8 x 4.9 inch screenshot or placeholder, and the right column stacks Problem, Process, and Solution & Result.
+- **Rationale**: Continuing the split layout stabilizes the visual flow across all three project case studies, making the slide transitions natural and cohesive.
+
+### 10. Slide 8: 3-Stage Process Timeline Layout for Design Process
+- **Status**: Decided
+- **Context**: Slide 8 requirement.
+- **Decision**: Render Slide 8 as a 3-Stage horizontal timeline (RESEARCH & STRUCTURE, VISUAL SYSTEM, CODE & ITERATION) using three rounded rectangle cards with large Accent-colored numbers (01, 02, 03).
+- **Rationale**: The horizontal timeline logically and chronologically demonstrates the workflow of bridging developer logic with design thinking in a highly scannable structure.
+
+### 11. Slide 9: Centered Billboard Layout for Contact & CTA
+- **Status**: Decided
+- **Context**: Slide 9 requirement.
+- **Decision**: Render Slide 9 with a centered billboard header ("LET'S BUILD SOMETHING TOGETHER") followed by 4 horizontal cards (Email, LinkedIn, GitHub, Website) positioned at `y: 4.0` using a symmetric offset (`0.85`).
+- **Rationale**: A clean billboard layout gives a welcoming, final punch to the presentation without clutter, leaving a strong impression of professional visual identity.
