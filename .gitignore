@@ -43,3 +43,11 @@ Desktop.ini
 
 # Claude-specific session/worktree data
 .claude/worktrees/
+
+# AI agents files
+.superpowers/
+docs/superpowers/
+CLAUDE.md
+DECISIONS.md
+PROGRESS.md
+PRD_Portfolio_PPT.md
